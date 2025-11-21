@@ -1,0 +1,50 @@
+================================================================================
+IMPORTANT: UPDATE THIS FILE BEFORE RUNNING THE APP
+================================================================================
+
+File Location: app/src/main/res/values/strings.xml
+Line Number: 147
+
+CURRENT (PLACEHOLDER - WILL NOT WORK):
+--------------------------------------
+<string name="default_web_client_id">529320092545-YOUR_WEB_CLIENT_ID.apps.googleusercontent.com</string>
+
+
+REPLACE WITH YOUR ACTUAL WEB CLIENT ID:
+---------------------------------------
+<string name="default_web_client_id">529320092545-XXXXXXXXXXXXXXXXXXXXXXXX.apps.googleusercontent.com</string>
+
+
+HOW TO GET YOUR WEB CLIENT ID:
+-------------------------------
+1. Go to: https://console.firebase.google.com/
+2. Select project: everlite-4fab5
+3. Click the gear icon (⚙️) → Project Settings
+4. Scroll to "Your apps" section
+5. Find your Android app (com.example.everlite)
+6. Under "SDK setup and configuration", you'll see:
+   - Web client ID: 529320092545-XXXXXXXXXXXXXXXXXXXXXXXX.apps.googleusercontent.com
+7. Copy the ENTIRE string (including .apps.googleusercontent.com)
+8. Paste it in strings.xml line 147
+
+
+EXAMPLE (DO NOT USE THIS - GET YOUR OWN):
+-----------------------------------------
+<string name="default_web_client_id">529320092545-abc123def456ghi789jkl012mno345pq.apps.googleusercontent.com</string>
+
+
+WHY IS THIS NEEDED?
+-------------------
+Google Sign-In requires this Web Client ID to authenticate users.
+Without the correct ID, Google Sign-In will fail with "Developer Error" or "Sign-in failed".
+
+
+AFTER UPDATING:
+---------------
+1. Save the file
+2. Sync Project with Gradle Files (File → Sync Project with Gradle Files)
+3. Clean and rebuild: .\gradlew clean build
+4. Run the app
+
+
+================================================================================

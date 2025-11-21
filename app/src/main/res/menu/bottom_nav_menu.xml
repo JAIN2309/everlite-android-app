@@ -1,0 +1,28 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/notesFragment"
+        android:title="@string/notes"
+        android:icon="@drawable/ic_notes" />
+
+    <item
+        android:id="@+id/tasksFragment"
+        android:title="@string/tasks"
+        android:icon="@drawable/ic_tasks" />
+
+    <item
+        android:id="@+id/notebooksFragment"
+        android:title="@string/notebooks"
+        android:icon="@drawable/ic_notebooks" />
+
+    <item
+        android:id="@+id/organizationsFragment"
+        android:title="@string/organizations"
+        android:icon="@drawable/ic_organizations" />
+
+    <item
+        android:id="@+id/settingsFragment"
+        android:title="@string/settings"
+        android:icon="@drawable/ic_settings" />
+
+</menu>

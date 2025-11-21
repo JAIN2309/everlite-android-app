@@ -1,0 +1,209 @@
+================================================================================
+                    AUTHENTICATION FLOW DIAGRAM
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                          AuthActivity                                    │
+│                     (Entry Point - Launcher)                             │
+└─────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+                    ┌─────────────────────────┐
+                    │  Check Current User     │
+                    │  (Firebase Auth)        │
+                    └─────────────────────────┘
+                                  │
+                    ┌─────────────┴─────────────┐
+                    ▼                           ▼
+            ┌───────────────┐          ┌───────────────┐
+            │ User Signed In│          │ User Not      │
+            │               │          │ Signed In     │
+            └───────────────┘          └───────────────┘
+                    │                           │
+                    ▼                           ▼
+        ┌──────────────────────┐    ┌──────────────────────┐
+        │ Navigate to          │    │ Show Auth UI         │
+        │ MainActivity         │    │ (Sign In / Sign Up)  │
+        └──────────────────────┘    └──────────────────────┘
+                                              │
+                    ┌─────────────────────────┴─────────────────────────┐
+                    ▼                                                     ▼
+        ┌───────────────────────┐                          ┌───────────────────────┐
+        │   SIGN IN SCREEN      │                          │   SIGN UP SCREEN      │
+        │                       │                          │                       │
+        │  ┌─────────────────┐  │                          │  ┌─────────────────┐  │
+        │  │ Email Input     │  │                          │  │ Email Input     │  │
+        │  └─────────────────┘  │                          │  └─────────────────┘  │
+        │  ┌─────────────────┐  │                          │  ┌─────────────────┐  │
+        │  │ Password Input  │  │                          │  │ Password Input  │  │
+        │  └─────────────────┘  │                          │  └─────────────────┘  │
+        │  ┌─────────────────┐  │                          │  ┌─────────────────┐  │
+        │  │ [Sign In]       │──┼──┐                       │  │ Confirm Password│  │
+        │  └─────────────────┘  │  │                       │  └─────────────────┘  │
+        │         OR            │  │                       │  ┌─────────────────┐  │
+        │  ┌─────────────────┐  │  │                       │  │ [Sign Up]       │──┼──┐
+        │  │ [Google Sign-In]│──┼──┼──┐                    │  └─────────────────┘  │  │
+        │  └─────────────────┘  │  │  │                    │         OR            │  │
+        │                       │  │  │                    │  ┌─────────────────┐  │  │
+        │  Switch to Sign Up ───┼──┼──┼───────────────────>│  │ [Google Sign-Up]│──┼──┼──┐
+        └───────────────────────┘  │  │                    │  └─────────────────┘  │  │  │
+                                   │  │                    │                       │  │  │
+                                   │  │                    │  Switch to Sign In ───┼──┼──┼──┐
+                                   │  │                    └───────────────────────┘  │  │  │
+                                   │  │                                               │  │  │
+                                   │  │                                               │  │  │
+    ┌──────────────────────────────┘  │                    ┌──────────────────────────┘  │  │
+    ▼                                 │                    ▼                             │  │
+┌────────────────────────┐            │         ┌────────────────────────┐               │  │
+│ signInWithEmail()      │            │         │ signUpWithEmail()      │               │  │
+│                        │            │         │                        │               │  │
+│ 1. Validate Email      │            │         │ 1. Validate Email      │               │  │
+│ 2. Validate Password   │            │         │ 2. Validate Password   │               │  │
+│ 3. Show Loading        │            │         │ 3. Check Password >= 6 │               │  │
+│ 4. Firebase Auth       │            │         │ 4. Match Passwords     │               │  │
+│    signInWith          │            │         │ 5. Show Loading        │               │  │
+│    EmailAndPassword()  │            │         │ 6. Firebase Auth       │               │  │
+│ 5. Handle Response     │            │         │    createUserWith      │               │  │
+└────────────────────────┘            │         │    EmailAndPassword()  │               │  │
+            │                         │         │ 7. Handle Response     │               │  │
+            │                         │         └────────────────────────┘               │  │
+            │                         │                     │                            │  │
+            │                         │                     │                            │  │
+            └─────────────────────────┼─────────────────────┘                            │  │
+                                      │                                                  │  │
+                                      │         ┌────────────────────────────────────────┘  │
+                                      │         │                                           │
+                                      ▼         ▼                                           │
+                          ┌────────────────────────────┐                                   │
+                          │ signInWithGoogle()         │◄──────────────────────────────────┘
+                          │                            │
+                          │ 1. Show Loading            │
+                          │ 2. Launch Google Sign-In   │
+                          │ 3. Get Google Account      │
+                          │ 4. Get ID Token            │
+                          │ 5. Firebase Auth with      │
+                          │    Google Credential       │
+                          │ 6. Handle Response         │
+                          └────────────────────────────┘
+                                      │
+                                      │
+                    ┌─────────────────┴─────────────────┐
+                    ▼                                   ▼
+        ┌───────────────────┐               ┌───────────────────┐
+        │ SUCCESS           │               │ FAILURE           │
+        │                   │               │                   │
+        │ - Hide Loading    │               │ - Hide Loading    │
+        │ - Show Welcome    │               │ - Show Error      │
+        │ - Navigate to     │               │ - Stay on Auth    │
+        │   MainActivity    │               │   Screen          │
+        └───────────────────┘               └───────────────────┘
+                │
+                ▼
+    ┌───────────────────────┐
+    │   MainActivity        │
+    │                       │
+    │   - User is signed in │
+    │   - Access to app     │
+    │   - Can sign out      │
+    └───────────────────────┘
+
+
+================================================================================
+                        VALIDATION RULES
+================================================================================
+
+EMAIL VALIDATION:
+  ✓ Not empty
+  ✓ Valid email format (using Android Patterns.EMAIL_ADDRESS)
+  ✗ Invalid format → Show error: "Invalid email format"
+  ✗ Empty → Show error: "Email is required"
+
+PASSWORD VALIDATION (Sign In):
+  ✓ Not empty
+  ✗ Empty → Show error: "Password is required"
+
+PASSWORD VALIDATION (Sign Up):
+  ✓ Not empty
+  ✓ Minimum 6 characters
+  ✓ Matches confirm password
+  ✗ Empty → Show error: "Password is required"
+  ✗ < 6 chars → Show error: "Password must be at least 6 characters"
+  ✗ Mismatch → Show error: "Passwords do not match"
+
+GOOGLE SIGN-IN REQUIREMENTS:
+  ✓ Valid Web Client ID in strings.xml
+  ✓ SHA-1 certificate added to Firebase
+  ✓ Google Sign-In enabled in Firebase Console
+  ✓ google-services.json with oauth_client configuration
+
+
+================================================================================
+                        ERROR HANDLING
+================================================================================
+
+SIGN IN ERRORS:
+  - Invalid email/password → "Authentication failed: [Firebase error]"
+  - Network error → "Authentication failed: [Network error]"
+  - User not found → "Authentication failed: There is no user record..."
+  - Wrong password → "Authentication failed: The password is invalid..."
+
+SIGN UP ERRORS:
+  - Email already exists → "Sign up failed: The email address is already in use"
+  - Weak password → "Sign up failed: Password should be at least 6 characters"
+  - Network error → "Sign up failed: [Network error]"
+
+GOOGLE SIGN-IN ERRORS:
+  - Developer error → "Google sign in failed: 10" (Missing/wrong Web Client ID)
+  - Cancelled by user → "Google sign in failed: 12501"
+  - Network error → "Google sign in failed: [Network error]"
+
+
+================================================================================
+                        UI STATES
+================================================================================
+
+LOADING STATE:
+  - Show ProgressBar (center of screen)
+  - Disable all buttons:
+    • btnSignIn
+    • btnSignUp
+    • btnSignInWithGoogle
+    • btnSignUpWithGoogle
+
+IDLE STATE:
+  - Hide ProgressBar
+  - Enable all buttons
+
+ERROR STATE:
+  - Show error on TextInputLayout
+  - Red underline on input field
+  - Error message below field
+
+SUCCESS STATE:
+  - Clear all errors
+  - Show success toast
+  - Navigate to MainActivity
+
+
+================================================================================
+                        FIREBASE INTEGRATION
+================================================================================
+
+FIREBASE AUTH METHODS USED:
+  1. FirebaseAuth.getInstance()
+  2. auth.signInWithEmailAndPassword(email, password)
+  3. auth.createUserWithEmailAndPassword(email, password)
+  4. auth.signInWithCredential(googleCredential)
+  5. auth.currentUser
+  6. auth.signOut()
+
+GOOGLE SIGN-IN INTEGRATION:
+  1. GoogleSignInOptions.Builder()
+  2. requestIdToken(getString(R.string.default_web_client_id))
+  3. GoogleSignIn.getClient(this, gso)
+  4. googleSignInClient.signInIntent
+  5. GoogleSignIn.getSignedInAccountFromIntent(data)
+  6. GoogleAuthProvider.getCredential(idToken, null)
+
+
+================================================================================

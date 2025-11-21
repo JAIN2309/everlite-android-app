@@ -1,0 +1,75 @@
+================================================================================
+                    YOUR SHA CERTIFICATES
+================================================================================
+
+DEBUG KEYSTORE LOCATION:
+------------------------
+C:\Users\[YOUR_USERNAME]\.android\debug.keystore
+
+
+SHA-1 CERTIFICATE (DEBUG):
+--------------------------
+95:88:37:80:5B:9F:49:09:06:A0:6B:14:0B:72:19:09:8F:EC:98:E9
+
+
+SHA-256 CERTIFICATE (DEBUG):
+----------------------------
+1A:81:F5:D4:A0:07:BD:5D:38:D3:94:9E:1E:1F:18:4F:4C:FD:51:26:F6:B8:3F:FC:5F:CD:AF:06:E3:6D:12:63
+
+
+CERTIFICATE DETAILS:
+--------------------
+Alias name: androiddebugkey
+Owner: C=US, O=Android, CN=Android Debug
+Valid from: Mon Sep 22 20:46:39 IST 2025
+Valid until: Wed Sep 15 20:46:39 IST 2055
+
+
+================================================================================
+                    HOW TO ADD TO FIREBASE
+================================================================================
+
+1. Go to Firebase Console: https://console.firebase.google.com/
+2. Select your project: everlite-4fab5
+3. Click the gear icon (⚙️) → Project Settings
+4. Scroll down to "Your apps" section
+5. Find your Android app (com.example.everlite)
+6. Click "Add fingerprint"
+7. Paste this SHA-1:
+   
+   95:88:37:80:5B:9F:49:09:06:A0:6B:14:0B:72:19:09:8F:EC:98:E9
+
+8. Click "Save"
+
+OPTIONAL - Also add SHA-256 for better security:
+9. Click "Add fingerprint" again
+10. Paste this SHA-256:
+    
+    1A:81:F5:D4:A0:07:BD:5D:38:D3:94:9E:1E:1F:18:4F:4C:FD:51:26:F6:B8:3F:FC:5F:CD:AF:06:E3:6D:12:63
+
+11. Click "Save"
+
+
+================================================================================
+                    IMPORTANT NOTES
+================================================================================
+
+⚠️  This is your DEBUG certificate - used for development and testing
+⚠️  For production (Google Play release), you'll need to add your RELEASE certificate
+⚠️  Keep these certificates private - don't share publicly
+
+
+FOR RELEASE BUILD:
+------------------
+When you create a release build with a release keystore, you'll need to:
+1. Generate the release keystore
+2. Get SHA-1 from release keystore using the same keytool command
+3. Add the release SHA-1 to Firebase Console
+
+
+COMMAND TO GET SHA-1 AGAIN:
+----------------------------
+"C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -list -v -keystore "%USERPROFILE%\.android\debug.keystore" -alias androiddebugkey -storepass android -keypass android
+
+
+================================================================================

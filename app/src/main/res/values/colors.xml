@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- ===== Brand Colors ===== -->
+    <color name="colorPrimary">#00897B</color>          <!-- Teal 600 -->
+    <color name="colorPrimaryDark">#00695C</color>      <!-- Teal 800 -->
+    <color name="colorPrimaryLight">#4DB6AC</color>     <!-- Teal 300 -->
+    <color name="colorAccent">#FFC107</color>           <!-- Amber 500 -->
+    <color name="colorSecondary">#7E57C2</color>        <!-- Deep Purple 400 -->
+    <color name="colorSecondaryDark">#512DA8</color>     <!-- Deep Purple 700 -->
+    
+    <!-- ===== Neutral Colors ===== -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    
+    <!-- Light Theme -->
+    <color name="background">#FAFAFA</color>            <!-- Grey 50 -->
+    <color name="surface">#FFFFFF</color>               <!-- White -->
+    <color name="onBackground">#212121</color>          <!-- Grey 900 -->
+    <color name="onSurface">#212121</color>             <!-- Grey 900 -->
+    <color name="onSurfaceSecondary">#757575</color>    <!-- Grey 600 -->
+    <color name="onSurfaceDisabled">#9E9E9E</color>    <!-- Grey 500 -->
+    
+    <!-- Dark Theme -->
+    <color name="background_dark">#121212</color>       <!-- Dark surface -->
+    <color name="surface_dark">#1E1E1E</color>          <!-- Dark surface elevated -->
+    <color name="onBackground_dark">#FFFFFF</color>     <!-- White -->
+    <color name="onSurface_dark">#E0E0E0</color>        <!-- Grey 300 -->
+    <color name="onSurfaceSecondary_dark">#9E9E9E</color>  <!-- Grey 500 -->
+    <color name="onSurfaceDisabled_dark">#757575</color>  <!-- Grey 600 -->
+    
+    <!-- ===== Text Colors ===== -->
+    <color name="text_primary">#212121</color>          /* Grey 900 */
+    <color name="text_secondary">#757575</color>         /* Grey 600 */
+    <color name="text_hint">#9E9E9E</color>              /* Grey 500 */
+    <color name="text_disabled">#BDBDBD</color>          /* Grey 400 */
+    <color name="text_primary_dark">#FFFFFF</color>      /* White */
+    <color name="text_secondary_dark">#E0E0E0</color>   /* Grey 300 */
+    <color name="text_hint_dark">#9E9E9E</color>         /* Grey 500 */
+    <color name="text_disabled_dark">#757575</color>     /* Grey 600 */
+    
+    <!-- ===== UI Colors ===== -->
+    <color name="purple_200">#BB86FC</color>
+    <color name="grey_100">#F5F5F5</color>
+    <color name="grey_300">#E0E0E0</color>
+    <color name="grey_400">#BDBDBD</color>
+    <color name="grey_500">#9E9E9E</color>
+    <color name="grey_600">#757575</color>
+    <color name="grey_700">#616161</color>
+    <color name="grey_800">#424242</color>
+    <color name="grey_900">#212121</color>
+    
+    <!-- Dark mode specific colors for better visibility -->
+    <color name="nav_inactive_dark">#B0BEC5</color>  <!-- Blue Grey 200 - better visibility on dark -->
+    <color name="nav_active_dark">#4DB6AC</color>    <!-- Teal 300 - matches colorPrimaryLight -->
+    <color name="deep_purple_700">@color/colorSecondaryDark</color>
+    <color name="deep_purple_900">#311B92</color>
+    <color name="amber_100">#FFECB3</color>
+    <color name="amber_500">@color/colorAccent</color>
+    <color name="amber_900">#FF6F00</color>
+    <color name="teal_100">#B2DFDB</color>
+    <color name="teal_600">@color/colorPrimary</color>
+    <color name="teal_900">#004D40</color>
+    <color name="deep_purple_400">@color/colorSecondary</color>
+    <color name="purple_100">#E1BEE7</color>
+    <color name="md_splash_bg">@color/colorPrimary</color>
+    <color name="divider">#E0E0E0</color>               /* Grey 300 */
+    <color name="divider_dark">#424242</color>            /* Grey 800 */
+    <color name="error">#B00020</color>                  /* Red 700 */
+    <color name="error_dark">#CF6679</color>               /* Red 200 */
+    <color name="success">#00C853</color>                /* Green 600 */
+    <color name="warning">#FFA000</color>                 /* Amber 800 */
+    <color name="info">#0288D1</color>                    /* Light Blue 700 */
+    
+    <!-- ===== Card Colors ===== -->
+    <color name="card_background">#FFFFFF</color>        /* White */
+    <color name="card_background_dark">#1E1E1E</color>   /* Dark surface elevated */
+    <color name="card_elevation">#F5F5F5</color>         /* Grey 100 */
+    
+    <!-- ===== Note Colors ===== -->
+    <color name="note_red">#FFCDD2</color>               /* Red 100 */
+    <color name="note_pink">#F8BBD0</color>               /* Pink 100 */
+    <color name="note_purple">#E1BEE7</color>            /* Purple 100 */
+    <color name="note_deep_purple">#D1C4E9</color>      /* Deep Purple 100 */
+    <color name="note_indigo">#C5CAE9</color>            /* Indigo 100 */
+    <color name="note_blue">#BBDEFB</color>               /* Blue 100 */
+    <color name="note_light_blue">#B3E5FC</color>        /* Light Blue 100 */
+    <color name="note_cyan">#B2EBF2</color>               /* Cyan 100 */
+    <color name="note_teal">#B2DFDB</color>               /* Teal 100 */
+    <color name="note_green">#C8E6C9</color>              /* Green 100 */
+    <color name="note_light_green">#DCEDC8</color>       /* Light Green 100 */
+    <color name="note_lime">#F0F4C3</color>              /* Lime 100 */
+    <color name="note_yellow">#FFF9C4</color>             /* Yellow 100 */
+    <color name="note_amber">#FFECB3</color>              /* Amber 100 */
+    <color name="note_orange">#FFE0B2</color>            /* Orange 100 */
+    <color name="note_deep_orange">#FFCCBC</color>       /* Deep Orange 100 */
+    <color name="note_brown">#D7CCC8</color>              /* Brown 100 */
+    <color name="note_blue_grey">#CFD8DC</color>         /* Blue Grey 100 */
+    <color name="note_grey">#F5F5F5</color>               /* Grey 100 */
+    
+    <!-- ===== Note Color Array ===== -->
+    <array name="note_colors">
+        <item>@color/white</item>
+        <item>@color/note_red</item>
+        <item>@color/note_pink</item>
+        <item>@color/note_purple</item>
+        <item>@color/note_deep_purple</item>
+        <item>@color/note_indigo</item>
+        <item>@color/note_blue</item>
+        <item>@color/note_light_blue</item>
+        <item>@color/note_cyan</item>
+        <item>@color/note_teal</item>
+        <item>@color/note_green</item>
+        <item>@color/note_light_green</item>
+        <item>@color/note_lime</item>
+        <item>@color/note_yellow</item>
+        <item>@color/note_amber</item>
+        <item>@color/note_orange</item>
+        <item>@color/note_deep_orange</item>
+        <item>@color/note_brown</item>
+        <item>@color/note_blue_grey</item>
+        <item>@color/note_grey</item>
+    </array>
+    
+    <!-- ===== Status Bar Colors ===== -->
+    <color name="status_bar_color">#00564D</color>      /* Darker teal for status bar */
+    <color name="status_bar_color_dark">#000000</color>  /* Black for dark theme */
+    
+    <!-- ===== Splash Screen ===== -->
+    <color name="splash_background">@color/colorPrimary</color>
+    <color name="splash_logo_tint">@color/white</color>
+    
+
+    
+    <!-- ===== Icons ===== -->
+    <color name="icon_active">@color/colorPrimary</color>
+    <color name="icon_inactive">#757575</color>          /* Grey 600 */
+    <color name="icon_active_dark">@color/colorPrimaryLight</color>
+    <color name="icon_inactive_dark">#9E9E9E</color>      /* Grey 500 */
+    
+    <!-- ===== Bottom Navigation ===== -->
+    <color name="bottom_nav_background">@color/white</color>
+    <color name="bottom_nav_background_dark">#1E1E1E</color>
+    <color name="bottom_nav_icon">@color/icon_inactive</color>
+    <color name="bottom_nav_icon_selected">@color/colorPrimary</color>
+    <color name="bottom_nav_icon_dark">@color/icon_inactive_dark</color>
+    <color name="bottom_nav_icon_selected_dark">@color/colorPrimaryLight</color>
+    
+    <!-- ===== Floating Action Button ===== -->
+    <color name="fab_background">@color/colorPrimary</color>
+    <color name="fab_icon">@color/white</color>
+    <color name="fab_background_dark">@color/colorPrimaryLight</color>
+    <color name="fab_icon_dark">@color/black</color>
+    
+    <!-- ===== Search View ===== -->
+    <color name="search_background">#F1F3F4</color>    /* Light grey */
+    <color name="search_background_dark">#3C3F43</color> /* Dark grey */
+    <color name="search_text">@color/text_primary</color>
+    <color name="search_text_dark">@color/text_primary_dark</color>
+    
+    <!-- ===== Organization Avatar Colors (int array of ARGB) ===== -->
+    <integer-array name="organization_colors">
+        <item>0xFFEF9A9A</item> <!-- note_red -->
+        <item>0xFFF48FB1</item> <!-- note_pink -->
+        <item>0xFFE1BEE7</item> <!-- note_purple -->
+        <item>0xFFD1C4E9</item> <!-- note_deep_purple -->
+        <item>0xFFC5CAE9</item> <!-- note_indigo -->
+        <item>0xFFBBDEFB</item> <!-- note_blue -->
+        <item>0xFFB3E5FC</item> <!-- note_light_blue -->
+        <item>0xFFB2EBF2</item> <!-- note_cyan -->
+        <item>0xFFB2DFDB</item> <!-- note_teal -->
+        <item>0xFFC8E6C9</item> <!-- note_green -->
+        <item>0xFFDCEDC8</item> <!-- note_light_green -->
+        <item>0xFFF0F4C3</item> <!-- note_lime -->
+        <item>0xFFFFFFC4</item> <!-- note_yellow -->
+        <item>0xFFFFECB3</item> <!-- note_amber -->
+        <item>0xFFFFE0B2</item> <!-- note_orange -->
+        <item>0xFFFFCCBC</item> <!-- note_deep_orange -->
+        <item>0xFFD7CCC8</item> <!-- note_brown -->
+        <item>0xFFCFD8DC</item> <!-- note_blue_grey -->
+        <item>0xFFF5F5F5</item> <!-- note_grey -->
+    </integer-array>
+
+    <!-- ===== Task Status Colors ===== -->
+    <color name="status_not_started">#757575</color>        <!-- Grey 600 -->
+    <color name="status_not_started_bg">#F5F5F5</color>     <!-- Grey 100 -->
+    <color name="status_in_progress">#FF9800</color>        <!-- Orange 500 -->
+    <color name="status_in_progress_bg">#FFF3E0</color>     <!-- Orange 50 -->
+    <color name="status_completed">#4CAF50</color>          <!-- Green 500 -->
+    <color name="status_completed_bg">#E8F5E8</color>       <!-- Green 50 -->
+
+</resources>

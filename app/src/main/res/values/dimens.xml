@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Standard margins and paddings -->
+    <dimen name="spacing_none">0dp</dimen>
+    <dimen name="spacing_extra_small">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+    <dimen name="spacing_large">16dp</dimen>
+    <dimen name="spacing_extra_large">24dp</dimen>
+    <dimen name="spacing_extra_extra_large">32dp</dimen>
+    <dimen name="spacing_massive">48dp</dimen>
+
+    <!-- Elevation -->
+    <dimen name="elevation_small">2dp</dimen>
+    <dimen name="elevation_medium">4dp</dimen>
+    <dimen name="elevation_large">8dp</dimen>
+    <dimen name="elevation_extra_large">16dp</dimen>
+
+    <!-- Text sizes -->
+    <dimen name="text_size_small">12sp</dimen>
+    <dimen name="text_size_medium">14sp</dimen>
+    <dimen name="text_size_large">16sp</dimen>
+    <dimen name="text_size_extra_large">18sp</dimen>
+    <dimen name="text_size_title">20sp</dimen>
+    <dimen name="text_size_headline">24sp</dimen>
+    <dimen name="text_size_display1">34sp</dimen>
+
+    <!-- Corner radius -->
+    <dimen name="corner_radius_small">4dp</dimen>
+    <dimen name="corner_radius_medium">8dp</dimen>
+    <dimen name="corner_radius_large">12dp</dimen>
+    <dimen name="corner_radius_extra_large">16dp</dimen>
+    <dimen name="corner_radius_circle">50%</dimen>
+
+    <!-- Note specific dimensions -->
+    <dimen name="note_grid_spacing">8dp</dimen>
+    <dimen name="note_item_min_height">120dp</dimen>
+    <dimen name="note_item_padding">16dp</dimen>
+    <dimen name="note_item_elevation">1dp</dimen>
+    <dimen name="note_item_corner_radius">12dp</dimen>
+
+    <!-- FAB -->
+    <dimen name="fab_size_normal">56dp</dimen>
+    <dimen name="fab_size_mini">40dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+
+    <!-- App bar -->
+    <dimen name="app_bar_elevation">4dp</dimen>
+    <dimen name="app_bar_padding">16dp</dimen>
+    <dimen name="toolbar_icon_size">24dp</dimen>
+
+    <!-- Bottom navigation -->
+    <dimen name="bottom_nav_height">56dp</dimen>
+    <dimen name="bottom_nav_icon_size">24dp</dimen>
+    <dimen name="bottom_nav_text_size">12sp</dimen>
+    <dimen name="bottom_nav_elevation">8dp</dimen>
+
+    <!-- List items -->
+    <dimen name="list_item_height">56dp</dimen>
+    <dimen name="list_item_padding">16dp</dimen>
+    <dimen name="list_item_icon_size">24dp</dimen>
+
+    <!-- Dividers -->
+    <dimen name="divider_height">1dp</dimen>
+    <dimen name="divider_indent">72dp</dimen>
+
+    <!-- Icons -->
+    <dimen name="icon_size_small">16dp</dimen>
+    <dimen name="icon_size_medium">24dp</dimen>
+    <dimen name="icon_size_large">32dp</dimen>
+    <dimen name="icon_size_extra_large">48dp</dimen>
+
+    <!-- Buttons -->
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="button_min_width">88dp</dimen>
+    <dimen name="button_padding_horizontal">24dp</dimen>
+    <dimen name="button_radius">24dp</dimen>
+    <dimen name="button_elevation">2dp</dimen>
+
+    <!-- Text fields -->
+    <dimen name="text_field_height">56dp</dimen>
+    <dimen name="text_field_radius">4dp</dimen>
+    <dimen name="text_field_padding">16dp</dimen>
+
+    <!-- Dialogs -->
+    <dimen name="dialog_corner_radius">4dp</dimen>
+    <dimen name="dialog_elevation">24dp</dimen>
+    <dimen name="dialog_padding">24dp</dimen>
+
+    <!-- Chips -->
+    <dimen name="chip_height">32dp</dimen>
+    <dimen name="chip_corner_radius">16dp</dimen>
+    <dimen name="chip_horizontal_padding">12dp</dimen>
+    <dimen name="chip_icon_size">18dp</dimen>
+
+    <!-- Empty states -->
+    <dimen name="empty_state_icon_size">96dp</dimen>
+    <dimen name="empty_state_text_size">16sp</dimen>
+    <dimen name="empty_state_padding">48dp</dimen>
+
+    <!-- Animation durations -->
+    <integer name="anim_duration_short">150</integer>
+    <integer name="anim_duration_medium">300</integer>
+    <integer name="anim_duration_long">450</integer>
+</resources>

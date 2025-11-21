@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 🌙 Night theme overrides for realistic dark mode -->
+    <style name="Theme.Everlite" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary colors keep brand feel but tone down containers in dark -->
+        <item name="colorPrimary">@color/colorPrimaryLight</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorPrimaryContainer">@color/surface_dark</item>
+        <item name="colorOnPrimaryContainer">@color/onSurface_dark</item>
+
+        <!-- Secondary -->
+        <item name="colorSecondary">@color/colorAccent</item>
+        <item name="colorOnSecondary">@android:color/black</item>
+        <item name="colorSecondaryContainer">@color/bottom_nav_background_dark</item>
+        <item name="colorOnSecondaryContainer">@color/onSurface_dark</item>
+
+        <!-- Surfaces / background -->
+        <item name="android:colorBackground">@color/background_dark</item>
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="colorSurface">@color/surface_dark</item>
+        <item name="colorSurfaceVariant">@color/grey_800</item>
+        <item name="colorOnSurface">@color/onSurface_dark</item>
+        <item name="colorOnSurfaceVariant">@color/onSurfaceSecondary_dark</item>
+
+        <!-- Status/Navigation bars -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+
+        <!-- Components -->
+        <item name="actionBarTheme">@style/Widget.Everlite.Toolbar</item>
+        <item name="floatingActionButtonStyle">@style/Widget.Everlite.Fab</item>
+        <item name="bottomNavigationStyle">@style/Widget.Everlite.BottomNav</item>
+        <item name="cardViewStyle">@style/Widget.Everlite.CardView</item>
+        <item name="materialButtonStyle">@style/Widget.Everlite.Button</item>
+
+        <!-- Typography colors follow dark palette via TextAppearances -->
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Everlite.HeadlineSmall</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Everlite.TitleMedium</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Everlite.BodyMedium</item>
+
+        <!-- Other -->
+        <item name="elevationOverlayEnabled">true</item>
+        <item name="isMaterial3Theme">true</item>
+    </style>
+
+    <!-- Dark Mode Active Indicator Override -->
+    <style name="Widget.Everlite.BottomNavigationView.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/nav_active_dark</item>
+        <item name="android:alpha">0.16</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Everlite.SmallComponent</item>
+    </style>
+
+    <!-- Popup menu style for dark mode - clear white text on dark background -->
+    <style name="ThemeOverlay.Everlite.Toolbar.Popup" parent="ThemeOverlay.Material3.Dark">
+        <item name="android:textColorPrimary">@android:color/white</item>
+        <item name="android:textColorSecondary">@color/grey_300</item>
+        <item name="android:colorBackground">@color/surface_dark</item>
+        <item name="elevation">8dp</item>
+    </style>
+
+</resources>

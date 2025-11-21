@@ -1,0 +1,149 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- App Name -->
+    <string name="app_name">Everlite</string>
+    
+    <!-- Common -->
+    <string name="add">Add</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="share">Share</string>
+    <string name="search">Search</string>
+    <string name="untitled">Untitled</string>
+    <string name="description">Description</string>
+    <string name="title">Title</string>
+    <string name="content">Content</string>
+    <string name="navigate_up">Navigate up</string>
+    <string name="name_cannot_be_empty">Name cannot be empty</string>
+    
+    <!-- Navigation -->
+    <string name="notes">Notes</string>
+    <string name="tasks">Tasks</string>
+    <string name="notebooks">Notebooks</string>
+    <string name="organizations">Organizations</string>
+    <string name="settings">Settings</string>
+    
+    <!-- Note Related -->
+    <string name="add_note">Add Note</string>
+    <string name="edit_note">Edit Note</string>
+    <string name="note_content">Note content</string>
+    <string name="title_required">Title is required</string>
+    <string name="note_created">🎉 Hurray! Note created successfully</string>
+    <string name="note_updated">✨ Perfect! Note updated successfully</string>
+    <string name="note_deleted">🗑️ Note deleted successfully</string>
+    <string name="share_note">Share note</string>
+    <string name="pinned">Pinned</string>
+    <string name="pin">Pin</string>
+    <string name="unpin">Unpin</string>
+    <string name="pin_note">Pin note</string>
+    <string name="unpin_note">Unpin note</string>
+    <string name="color">Color</string>
+    
+    <!-- Confirmation Dialogs -->
+    <string name="unsaved_changes_title">Unsaved Changes</string>
+    <string name="unsaved_changes_message">You have unsaved changes. Are you sure you want to discard them?</string>
+    <string name="discard">Discard</string>
+    <string name="delete_note_title">Delete Note</string>
+    <string name="delete_note_message">Are you sure you want to delete this note? This action cannot be undone.</string>
+    <string name="confirm_delete_note">Delete this note?</string>
+    <string name="confirm_delete_note_message">This action cannot be undone</string>
+    
+    <!-- Notebook -->
+    <string name="more_options">More options</string>
+    <string name="no_notebooks">No notebooks found</string>
+    <string name="create_notebook">Create notebook</string>
+    <string name="add_to_notebook">Add to notebook</string>
+    <string name="move_to_notebook">Move to notebook</string>
+    <string name="add_notebook">Add Notebook</string>
+    <string name="edit_notebook">Edit Notebook</string>
+    <string name="notebook_saved">Notebook saved</string>
+    <string name="notebook_deleted">Notebook deleted</string>
+    <string name="notebook_name">Notebook Name</string>
+    <string name="notebook_description">Notebook Description</string>
+    
+    <!-- Organization -->
+    <string name="privacy">Privacy</string>
+    <string name="public_org">Public</string>
+    <string name="private_org">Private</string>
+    <string name="members">Members</string>
+    <string name="add_organization">Add Organization</string>
+    <string name="edit_organization">Edit Organization</string>
+    <string name="organization_name">Organization Name</string>
+    <string name="organization_saved">Organization saved</string>
+    <string name="organization_deleted">Organization deleted</string>
+    <string name="delete_organization">Delete Organization</string>
+    <string name="are_you_sure_delete_organization">Are you sure you want to delete \"%1$s\"?</string>
+    <string name="are_you_sure_delete_this_organization">Are you sure you want to delete this organization?</string>
+    <string name="failed_to_delete_organization">Failed to delete organization</string>
+    <string name="share_organization">Share Organization</string>
+    
+    <!-- Tasks -->
+    <string name="add_task">Add Task</string>
+    <string name="edit_task">Edit Task</string>
+    <string name="task_saved">Task saved</string>
+    <string name="task_deleted">Task deleted</string>
+    
+    <!-- Errors -->
+    <string name="error_loading_notes">Error loading notes</string>
+    <string name="error_saving_note">Error saving note</string>
+    <string name="error_deleting_note">Error deleting note</string>
+    
+    <!-- Actions -->
+    <string name="action_save">Save</string>
+    <string name="action_pin">Pin</string>
+    <string name="action_unpin">Unpin</string>
+    <string name="action_undo">UNDO</string>
+    <string name="action_redo">REDO</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_duplicate">Make a copy</string>
+    <string name="action_move">Move to…</string>
+    <string name="action_copy">Copy to…</string>
+    <string name="action_share">Share…</string>
+    
+    <!-- Menu Items -->
+    <string name="menu_save">Save</string>
+    <string name="menu_delete">Delete</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_pin">Pin to top</string>
+    <string name="menu_unpin">Unpin</string>
+    
+    <!-- Plurals -->
+    <plurals name="notes_count">
+        <item quantity="one">%d note</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
+    
+    <plurals name="members_count">
+        <item quantity="one">%d member</item>
+        <item quantity="other">%d members</item>
+    </plurals>
+    
+    <!-- Date/Time Formats -->
+    <string name="just_now">Just now</string>
+    <string name="minute_ago">1 min ago</string>
+    <string name="minutes_ago">%d mins ago</string>
+    <string name="hour_ago">1 hour ago</string>
+    <string name="hours_ago">%d hours ago</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="days_ago">%d days ago</string>
+    <string name="weeks_ago">%d weeks ago</string>
+    <string name="months_ago">%d months ago</string>
+    <string name="years_ago">%d years ago</string>
+    
+    <!-- Empty States -->
+    <string name="empty_notes_title">No notes yet</string>
+    <string name="empty_notes_message">Tap + to create your first note</string>
+    <string name="empty_search_title">No results found</string>
+    <string name="empty_search_message">Try a different search term</string>
+
+    <!-- Icons ContentDescription -->
+    <string name="notes_icon">Notes Icon</string>
+    <string name="tasks_icon">Tasks Icon</string>
+    <string name="notebooks_icon">Notebooks Icon</string>
+    <string name="organizations_icon">Organizations Icon</string>
+
+    <!-- Authentication -->
+    <string name="default_web_client_id">529320092545-tcf4ne1lreadfbnflvkrtk5d062js36o.apps.googleusercontent.com</string>
+
+</resources>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 🌟 Main App Theme -->
+    <style name="Theme.Everlite" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary colors -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">@color/colorPrimaryLight</item>
+        <item name="colorOnPrimaryContainer">@color/colorPrimaryDark</item>
+
+        <!-- Secondary colors -->
+        <item name="colorSecondary">@color/colorAccent</item>
+        <item name="colorOnSecondary">@android:color/black</item>
+        <item name="colorSecondaryContainer">@color/note_amber</item>
+        <item name="colorOnSecondaryContainer">@android:color/black</item>
+
+        <!-- Tertiary colors -->
+        <item name="colorTertiary">@color/colorSecondary</item>
+        <item name="colorOnTertiary">@android:color/white</item>
+        <item name="colorTertiaryContainer">@color/note_purple</item>
+        <item name="colorOnTertiaryContainer">@android:color/black</item>
+
+        <!-- Status/Navigation bars -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+
+        <!-- Surface colors -->
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorSurfaceVariant">@color/note_grey</item>
+        <item name="colorOnSurface">@color/onSurface</item>
+        <item name="colorOnSurfaceVariant">@color/onSurfaceSecondary</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorBackgroundFloating">?attr/colorSurface</item>
+
+        <!-- Component styles -->
+        <item name="actionBarTheme">@style/Widget.Everlite.Toolbar</item>
+        <item name="floatingActionButtonStyle">@style/Widget.Everlite.Fab</item>
+        <item name="bottomNavigationStyle">@style/Widget.Everlite.BottomNav</item>
+        <item name="cardViewStyle">@style/Widget.Everlite.CardView</item>
+        <item name="materialButtonStyle">@style/Widget.Everlite.Button</item>
+        
+        <!-- Typography -->
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Everlite.HeadlineSmall</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Everlite.TitleMedium</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Everlite.BodyMedium</item>
+        
+        <!-- Shape theming -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Everlite.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Everlite.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Everlite.LargeComponent</item>
+        
+        <!-- Other -->
+        <item name="elevationOverlayEnabled">true</item>
+        <item name="isMaterial3Theme">true</item>
+    </style>
+    
+    <!-- Dark theme overrides -->
+
+
+    <!-- 🚀 Splash Theme -->
+    <style name="Theme.Everlite.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/colorPrimary</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_logo</item>
+        <item name="windowSplashScreenIconBackgroundColor">@android:color/white</item>
+        <item name="postSplashScreenTheme">@style/Theme.Everlite</item>
+        <item name="windowSplashScreenAnimationDuration">300</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- 🎨 Toolbar Style -->
+    <style name="Widget.Everlite.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:elevation">0dp</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Everlite.Toolbar</item>
+        <item name="popupTheme">@style/ThemeOverlay.Everlite.Toolbar.Popup</item>
+    </style>
+    
+    <style name="ThemeOverlay.Everlite.Toolbar" parent="">
+        <item name="colorOnPrimary">?attr/colorOnSurface</item>
+    </style>
+    
+    <!-- Popup menu style for clear black text -->
+    <style name="ThemeOverlay.Everlite.Toolbar.Popup" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+        <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
+        <item name="android:colorBackground">?attr/colorSurface</item>
+    </style>
+
+    <!-- 🎨 Shape Styles -->
+    <style name="ShapeAppearance.Everlite.SmallComponent" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Everlite.MediumComponent" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Everlite.LargeComponent" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <!-- 🎨 FAB Style -->
+    <style name="Widget.Everlite.Fab" parent="Widget.MaterialComponents.FloatingActionButton">
+        <item name="backgroundTint">?attr/colorSecondaryContainer</item>
+        <item name="tint">?attr/colorOnSecondaryContainer</item>
+        <item name="elevation">3dp</item>
+        <item name="hoveredFocusedTranslationZ">4dp</item>
+        <item name="pressedTranslationZ">2dp</item>
+    </style>
+
+    <!-- 🎨 Bottom Navigation -->
+    <style name="Widget.Everlite.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemIconTint">@color/nav_item_selector</item>
+        <item name="itemTextColor">@color/nav_item_selector</item>
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="itemRippleColor">?attr/colorPrimary</item>
+        <item name="android:elevation">8dp</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Everlite.LabelMedium</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Everlite.LabelMedium</item>
+    </style>
+
+    <!-- Typography -->
+    <style name="TextAppearance.Everlite.HeadlineSmall" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:lineHeight">32sp</item>
+    </style>
+    
+    <style name="TextAppearance.Everlite.TitleMedium" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:lineHeight">24sp</item>
+    </style>
+    
+    <style name="TextAppearance.Everlite.BodyMedium" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:lineHeight">20sp</item>
+    </style>
+    
+    <style name="TextAppearance.Everlite.LabelMedium" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:letterSpacing">0.03</item>
+        <item name="android:lineHeight">16sp</item>
+    </style>
+    
+    <style name="TextAppearance.Everlite.LabelLarge" parent="TextAppearance.MaterialComponents.Button">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:lineHeight">20sp</item>
+    </style>
+    
+    <!-- Component Styles -->
+    <style name="Widget.Everlite.CardView" parent="Widget.MaterialComponents.CardView">
+        <item name="cardElevation">1dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="rippleColor">?attr/colorPrimary</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    
+    <style name="Widget.Everlite.Button" parent="Widget.Material3.Button">
+        <item name="android:textAppearance">@style/TextAppearance.Everlite.LabelLarge</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+    </style>
+</resources>
