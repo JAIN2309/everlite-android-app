@@ -1,106 +1,118 @@
 // -----------------------------------------------------------------------------
 // PLUGINS
-// These apply different tools to your build.
+// ⚠️ IMPORTANT: This block MUST be the very first thing in the file.
 // -----------------------------------------------------------------------------
 plugins {
-    // Core plugin for building an Android Application
     id 'com.android.application'
-
-    // Core plugin for supporting the Kotlin language
     id 'org.jetbrains.kotlin.android'
-
-    // Kotlin Annotation Processing Tool (kapt).
-    // Required for libraries like Hilt and Room that generate code.
     id 'kotlin-kapt'
-
-    // A Kotlin plugin to automatically implement the 'Parcelable' interface.
-    // This is for passing data (like your 'Task' object) between fragments/activities.
     id 'kotlin-parcelize'
-
-    // Hilt plugin for Dependency Injection.
     id 'dagger.hilt.android.plugin'
-
-    // Navigation Safe Args plugin.
-    // Generates code to help you pass data between navigation destinations safely.
     id 'androidx.navigation.safeargs.kotlin'
-
-    // Google Services plugin.
-    // Connects your app to Firebase services.
     id 'com.google.gms.google-services'
 }
 
-// Load the local.properties file
-Properties properties = new Properties()
-if (file("local.properties").exists()) {
-    properties.load(file("local.properties").newDataInputStream())
+// -----------------------------------------------------------------------------
+// 1. LOAD SECRETS (local.properties)
+// We load this AFTER plugins, but BEFORE the android block.
+// -----------------------------------------------------------------------------
+def secretProps = new Properties()
+def secretPropsFile = rootProject.file('local.properties')
+if (secretPropsFile.exists()) {
+    secretProps.load(secretPropsFile.newDataInputStream())
 }
+
+// Store in 'ext' to make it globally accessible in this script
+ext.secretProperties = secretProps
+
 // -----------------------------------------------------------------------------
-// KAPT CONFIGURATION
-// Settings for the Kotlin Annotation Processing Tool.
+// VERSION MANAGEMENT
+// Centralized versions for easier updates.
 // -----------------------------------------------------------------------------
+ext {
+    // AndroidX Core & UI
+    coreKtxVersion = '1.12.0'
+    appCompatVersion = '1.6.1'
+    materialVersion = '1.11.0'
+    constraintlayoutVersion = '2.1.4'
+    recyclerviewVersion = '1.3.2'
+    splashscreenVersion = '1.0.1'
+    swipeRefreshVersion = '1.1.0'
+
+    // Lifecycle & Navigation
+    lifecycleVersion = '2.6.2'
+    navVersion = '2.7.6'
+
+    // Async & Data
+    coroutinesVersion = '1.7.3'
+    roomVersion = '2.6.1'
+    datastoreVersion = '1.0.0'
+
+    // DI & Firebase
+    hiltVersion = '2.48.1'
+    hiltNavVersion = '1.1.0'
+    firebaseBomVersion = '32.7.0'
+    googleAuthVersion = '21.2.0'
+
+    // Utils
+    coilVersion = '2.5.0'
+    mpChartVersion = 'v3.1.0'
+    javaMailVersion = '1.6.7'
+    desugarJdkVersion = '2.0.4'
+    kotlinVersion = '2.0.21'
+}
+
 kapt {
-    // Helps Kapt provide more accurate error messages.
     correctErrorTypes true
 }
 
 // -----------------------------------------------------------------------------
-// ANDROID APP CONFIGURATION
-// This is the main block for configuring your Android app.
+// ANDROID CONFIGURATION
 // -----------------------------------------------------------------------------
 android {
-    // A unique identifier for your app, used by the system.
     namespace 'com.example.everlite'
-
-    // The version of the Android API your app is compiled against.
     compileSdk 35
 
-    // Default settings that apply to all build types (debug, release, etc.)
     defaultConfig {
-        // The final, unique ID for your app on the Google Play Store.
         applicationId "com.example.everlite"
-
-        // The minimum Android API level your app can run on.
         minSdk 24
-
-        // The API level your app is designed and tested for.
         targetSdk 35
-
-        // Internal version number (an integer). Increase this for every Play Store release.
         versionCode 1
-
-        // Public-facing version string (e.g., "1.0", "1.1-beta").
         versionName "1.0"
 
-        // Enables support for apps with a large number of methods (common with many libraries).
-        multiDexEnabled true
+        // ✅ SECURITY INJECTION
+        // We access 'secretProperties' from the project's 'ext' block.
+        // The extra escaped quotes (\") ensure it appears as a String "..." in Java.
+        buildConfigField "String", "GMAIL_APP_PASSWORD", "\"${secretProperties.getProperty("GMAIL_APP_PASSWORD", "")}\""
 
-        buildConfigField "String", "GMAIL_APP_PASSWORD", "\"${properties.getProperty("GMAIL_APP_PASSWORD", "")}\""
+        multiDexEnabled true
     }
 
-    // Configures the Java and Kotlin compilers.
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+
+            debuggable true
+        }
+    }
+
     compileOptions {
-        // Sets the Java language version to Java 17.
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
-
-        // Enables "desugaring," which lets you use modern Java 8+ APIs
-        // (like java.time) on older Android versions.
         coreLibraryDesugaringEnabled true
     }
 
     kotlinOptions {
-        // Sets the Java Virtual Machine (JVM) target version for the Kotlin compiler.
         jvmTarget = '17'
-
-        // Additional flags for the Kotlin compiler.
         freeCompilerArgs += [
                 "-Xjvm-default=all",
                 "-opt-in=kotlin.RequiresOptIn"
         ]
     }
 
-    // Solves build conflicts that can happen when multiple libraries
-    // include the same license or metadata files.
     packagingOptions {
         resources {
             excludes += [
@@ -113,125 +125,73 @@ android {
         }
     }
 
-    // Enables or disables specific build features.
     buildFeatures {
-        // Automatically generates "Binding" classes from your XML layouts (e.g., FragmentTasksBinding).
-        // This is the modern way to interact with UI elements, replacing findViewById.
         viewBinding true
-
-        // Generates the 'BuildConfig' class, which lets you access
-        // build-time info (like 'BuildConfig.DEBUG').
         buildConfig = true
     }
 }
 
 // -----------------------------------------------------------------------------
 // DEPENDENCIES
-// This is where you declare all the external libraries your app uses.
-// They are grouped by their function.
 // -----------------------------------------------------------------------------
 dependencies {
+    // --- KOTLIN ---
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
 
     // --- FIREBASE ---
-    // Import the Firebase Bill of Materials (BoM). This manages all your Firebase
-    // library versions, ensuring they are compatible with each other.
-    implementation platform('com.google.firebase:firebase-bom:32.7.0')
-
-    // Firebase Realtime Database (with Kotlin extensions for easier use)
+    implementation platform("com.google.firebase:firebase-bom:$firebaseBomVersion")
     implementation 'com.google.firebase:firebase-database-ktx'
-    // Firebase Authentication (for user login)
     implementation 'com.google.firebase:firebase-auth-ktx'
-    // Firebase Storage (for file uploads, like images)
     implementation 'com.google.firebase:firebase-storage-ktx'
-    // You also had this specific auth version. The BoM makes it optional, but it's fine.
-    implementation 'com.google.firebase:firebase-auth:24.0.1'
+    // Note: The BoM handles versions for the above 3 libraries.
 
     // --- GOOGLE SERVICES ---
-    // Google Sign-In (provides the "Sign in with Google" button and logic)
-    implementation 'com.google.android.gms:play-services-auth:21.2.0'
-
-    // --- KOTLIN & COROUTINES ---
-    // The main Kotlin language library
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:2.0.21"
-    // For managing background tasks and asynchronous code (like database/network calls)
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+    implementation "com.google.android.gms:play-services-auth:$googleAuthVersion"
 
     // --- ANDROIDX CORE & UI ---
-    // The foundation of AndroidX libraries, with helpful Kotlin extensions
-    implementation 'androidx.core:core-ktx:1.12.0'
-    // Provides backward-compatibility for modern Android features (the base for 'Activity')
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    // Google's Material Design components (Buttons, Cards, TextFields, etc.)
-    implementation 'com.google.android.material:material:1.11.0'
-    // For building complex, flexible layouts
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    // The core component for displaying lists (like your tasks)
-    implementation 'androidx.recyclerview:recyclerview:1.3.2'
-    // For creating the new app launch "splash screen"
-    implementation 'androidx.core:core-splashscreen:1.0.1'
-    // Provides the "pull-to-refresh" UI pattern
-    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation "androidx.core:core-ktx:$coreKtxVersion"
+    implementation "androidx.appcompat:appcompat:$appCompatVersion"
+    implementation "androidx.core:core-splashscreen:$splashscreenVersion"
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:$swipeRefreshVersion"
+    implementation "com.google.android.material:material:$materialVersion"
+    implementation "androidx.constraintlayout:constraintlayout:$constraintlayoutVersion"
+    implementation "androidx.recyclerview:recyclerview:$recyclerviewVersion"
 
-    // --- ANDROIDX ARCHITECTURE (Lifecycle, ViewModel, Navigation) ---
-    // These 'def' lines create a variable to hold the version number.
-    def lifecycle_version = "2.6.2"
-    def nav_version = "2.7.6"
+    // --- DATA & STORAGE ---
+    implementation "androidx.room:room-runtime:$roomVersion"
+    implementation "androidx.room:room-ktx:$roomVersion"
+    implementation "androidx.datastore:datastore-preferences:$datastoreVersion"
+    implementation "androidx.datastore:datastore-preferences-core:$datastoreVersion"
 
-    // Provides 'ViewModel', 'LiveData', and 'Lifecycle' (core architecture)
-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version"
-    implementation "androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version"
-    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$lifecycle_version"
-    // Provides the 'by viewModels()' and 'by activityViewModels()' helpers
-    implementation 'androidx.activity:activity-ktx:1.8.2'
+    // --- LIFECYCLE & NAV ---
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycleVersion"
+    implementation "androidx.lifecycle:lifecycle-livedata-ktx:$lifecycleVersion"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$lifecycleVersion"
+    implementation "androidx.activity:activity-ktx:1.8.2"
+    implementation "androidx.navigation:navigation-fragment-ktx:$navVersion"
+    implementation "androidx.navigation:navigation-ui-ktx:$navVersion"
 
-    // Android's official Navigation library (for managing fragments)
-    implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"
-    implementation "androidx.navigation:navigation-ui-ktx:$nav_version"
+    // Biometric Authentication
+    implementation "androidx.biometric:biometric:1.1.0"
 
-    // --- ANDROIDX DATA (Room & Datastore) ---
-    def room_version = "2.6.1"
+    // --- ASYNC ---
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion"
 
-    // Room: A local database library (an "object-relational mapper" for SQLite)
-    implementation "androidx.room:room-runtime:$room_version"
-    implementation "androidx.room:room-ktx:$room_version" // Kotlin extensions for Room
+    // --- HILT DI ---
+    implementation "com.google.dagger:hilt-android:$hiltVersion"
+    implementation "androidx.hilt:hilt-navigation-fragment:$hiltNavVersion"
 
-    // Datastore: A modern library for saving simple data (like user settings)
-    implementation "androidx.datastore:datastore-preferences:1.0.0"
-    implementation "androidx.datastore:datastore-preferences-core:1.0.0"
-
-    // --- DEPENDENCY INJECTION (Hilt) ---
-    def hilt_version = "2.48.1"
-
-    // Hilt: Manages creating and "injecting" classes (like your Repositories) for you.
-    implementation "com.google.dagger:hilt-android:$hilt_version"
-    // Allows Hilt to inject ViewModels into Navigation Fragments
-    implementation "androidx.hilt:hilt-navigation-fragment:1.1.0"
-
-    // --- UTILITIES & 3RD-PARTY LIBS ---
-    // MPAndroidChart: The library for your new pie chart
-    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
-
-    // Coil: A fast, modern image loading library
-    implementation 'io.coil-kt:coil:2.5.0'
+    // --- UTILITIES ---
+    implementation "io.coil-kt:coil:$coilVersion"
     implementation "com.github.Commit451.coil-transformations:transformations:3.0.0"
+    implementation "com.github.PhilJay:MPAndroidChart:$mpChartVersion"
+    implementation "com.sun.mail:android-mail:$javaMailVersion"
+    implementation "com.sun.mail:android-activation:$javaMailVersion"
+    implementation 'androidx.compose.ui:ui-graphics-android:1.6.0'
 
-    // JavaMail: Libraries needed for your email notifier feature
-    implementation 'com.sun.mail:android-mail:1.6.7'
-    implementation 'com.sun.mail:android-activation:1.6.7'
-
-    // A library you had included. (It's part of Android's Media3 player)
-    implementation 'androidx.media3:media3-common-ktx:1.8.0'
-
-    // --- JAVA DESUGARING ---
-    // Provides the implementation for the modern Java 8+ APIs.
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
-
-    // --- KAPT (Annotation Processors) ---
-    // These run 'kapt' to generate code *during* the build.
-
-    // Hilt's code generator
-    kapt "com.google.dagger:hilt-android-compiler:$hilt_version"
-    // Room's code generator
-    kapt "androidx.room:room-compiler:$room_version"
+    // --- TOOLS ---
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:$desugarJdkVersion"
+    kapt "com.google.dagger:hilt-android-compiler:$hiltVersion"
+    kapt "androidx.room:room-compiler:$roomVersion"
 }

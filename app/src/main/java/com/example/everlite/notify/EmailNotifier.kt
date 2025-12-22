@@ -137,9 +137,10 @@ class IntentEmailNotifier @Inject constructor(
                     </div>
 
                     <h3 style="margin-top:20px;">✨ Explore Everlite Features</h3>
-                    <ul>
+                      <ul>
                         <li>📝 Add, Update & Organize Tasks Easily</li>
                         <li>📒 Smart Notebook for Daily Notes</li>
+                        <li>📄 Download Notes, Tasks, Notebooks & Orgs as PDF</li>
                         <li>🌙 Beautiful Dark Mode</li>
                         <li>💾 Email Recovery & Backup</li>
                         <li>📤 Share App with Friends</li>

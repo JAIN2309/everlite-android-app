@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate // This is the class that *actually* changes the app's theme
 import androidx.datastore.preferences.core.booleanPreferencesKey // A key for a Boolean value
 import androidx.datastore.preferences.core.edit // The 'suspend' function to save data
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore // The builder for creating the DataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -48,6 +49,10 @@ class AppPreferencesController(
         private val DARK_MODE_KEY = booleanPreferencesKey("dark_mode")
         // The key for our "Offline Mode" boolean setting
         private val OFFLINE_MODE_KEY = booleanPreferencesKey("offline_mode")
+        // ✅ Add this key
+        private val BIOMETRIC_ENABLED_KEY = booleanPreferencesKey("biometric_enabled")
+        // ✅ New Key for Last Login
+        private val LAST_LOGIN_KEY = longPreferencesKey("last_login_timestamp")
     }
 
     /**
@@ -78,7 +83,9 @@ class AppPreferencesController(
      */
     val isOfflineMode: Flow<Boolean> = context.dataStore.data
         .map { prefs -> prefs[OFFLINE_MODE_KEY] ?: false }
-
+    /** ✅ Biometric Enabled Flow */
+    val isBiometricEnabled: Flow<Boolean> = context.dataStore.data
+        .map { prefs -> prefs[BIOMETRIC_ENABLED_KEY] ?: false }
     /**
      * --- Write: Set Dark Mode ---
      *
@@ -88,6 +95,9 @@ class AppPreferencesController(
      *
      * @param enabled The new value from the 'Switch' (true/false).
      */
+    /** ✅ Last Login Flow (Returns 0 if never logged in) */
+    val lastLoginTime: Flow<Long> = context.dataStore.data
+        .map { prefs -> prefs[LAST_LOGIN_KEY] ?: 0L }
     fun setDarkMode(enabled: Boolean) {
         // We 'launch' a coroutine on the 'scope' (which is 'Dispatchers.Main').
         scope.launch {
@@ -126,6 +136,20 @@ class AppPreferencesController(
             context.dataStore.edit { prefs ->
                 prefs[OFFLINE_MODE_KEY] = enabled
             }
+        }
+    }
+    /** ✅ Save Biometric Setting */
+    fun setBiometricEnabled(enabled: Boolean) {
+        scope.launch {
+            context.dataStore.edit { prefs ->
+                prefs[BIOMETRIC_ENABLED_KEY] = enabled
+            }
+        }
+    }
+    /** ✅ Save Current Timestamp */
+    fun setLastLoginTime(timestamp: Long) {
+        scope.launch {
+            context.dataStore.edit { prefs -> prefs[LAST_LOGIN_KEY] = timestamp }
         }
     }
 }

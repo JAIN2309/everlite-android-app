@@ -48,7 +48,7 @@
     <string name="delete_note_message">Are you sure you want to delete this note? This action cannot be undone.</string>
     <string name="confirm_delete_note">Delete this note?</string>
     <string name="confirm_delete_note_message">This action cannot be undone</string>
-    
+    <string name="app_lock_enabled">App Lock Enabled 🔒. Minimize or restart to use Your Secure App.</string>
     <!-- Notebook -->
     <string name="more_options">More options</string>
     <string name="no_notebooks">No notebooks found</string>

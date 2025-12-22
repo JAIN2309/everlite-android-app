@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.everlite.data.firebase.FirebaseManager
 import com.example.everlite.databinding.ActivityAuthBinding // ViewBinding
 import com.example.everlite.notify.EmailNotifier // Your custom email service
+import com.example.everlite.utils.AppPreferencesController // ✅ Import Preferences
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient // The Google client
@@ -51,6 +52,9 @@ class AuthActivity : AppCompatActivity() {
     @Inject lateinit var firebaseManager: FirebaseManager
     @Inject lateinit var emailNotifier: EmailNotifier
 
+    // ✅ Add Preferences Controller to save login time
+    private lateinit var preferencesController: AppPreferencesController
+
     /**
      * 'companion object' holds "static" constants for the class.
      */
@@ -73,6 +77,9 @@ class AuthActivity : AppCompatActivity() {
         // --- ViewBinding Setup ---
         binding = ActivityAuthBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // ✅ Initialize Preferences Controller
+        preferencesController = AppPreferencesController(this)
 
         // --- Hilt/DI Initialization ---
         // (Note: Hilt @Injects are not ready until *after* 'super.onCreate()'.
@@ -269,10 +276,13 @@ class AuthActivity : AppCompatActivity() {
             // 1. Show a welcome message
             Toast.makeText(this, "Welcome ${user.displayName ?: "User"}!", Toast.LENGTH_SHORT).show()
 
-            // 2. Send the "Welcome" email (in the background)
+            // ✅ 2. SAVE LOGIN TIME (This fixes the "Just Now" issue)
+            preferencesController.setLastLoginTime(System.currentTimeMillis())
+
+            // 3. Send the "Welcome" email (in the background)
             sendLoginSuccessEmail(user)
 
-            // 3. Navigate to the main app
+            // 4. Navigate to the main app
             navigateToMainActivity()
         } else {
             // (This is a failure case, e.g., if 'user' was null)
